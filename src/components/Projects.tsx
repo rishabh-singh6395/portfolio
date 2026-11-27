@@ -68,7 +68,7 @@ export default function Projects() {
               {/* Project Details */}
               <div className="p-8 relative">
                 {/* Glow Effect on hover */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-[var(--primary)] to-[var(--secondary)] opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[var(--primary)] to-[var(--secondary)] opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
                 
                 <h3 className="text-2xl font-bold mb-2 group-hover:text-[var(--primary)] transition-colors duration-300">
                   {project.title}
@@ -88,8 +88,6 @@ export default function Projects() {
                 <div className="flex gap-4">
                   <a
                     href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
                     className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors"
                   >
                     <span>View Live Project</span>
