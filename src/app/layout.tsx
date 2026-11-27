@@ -10,8 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Premium Portfolio | Full Stack Developer",
-  description: "A premium futuristic personal portfolio.",
+  title: "Rishabh Singh | Full-Stack Web Developer",
+  description:
+    "Rishabh Singh is a Computer Science student and full-stack web developer seeking internship and entry-level opportunities.",
 };
 
 export default function RootLayout({

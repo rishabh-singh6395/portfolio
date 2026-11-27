@@ -3,26 +3,41 @@
 import { motion } from "framer-motion";
 
 export default function Skills() {
-  const frontEndSkills = [
-    { name: "React.js", level: 90 },
-    { name: "JavaScript", level: 85 },
-    { name: "HTML", level: 95 },
-    { name: "CSS", level: 90 },
-    { name: "Frontend-Backend Integration", level: 80 },
-  ];
+  const frontEndSkills = ["JavaScript", "HTML5", "CSS3", "React"];
 
   const backEndSkills = [
-    { name: "Java", level: 85 },
-    { name: "Node.js", level: 80 },
-    { name: "MySQL", level: 85 },
-    { name: "REST APIs", level: 90 },
-    { name: "Prompt Engineering", level: 85 },
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "SQL",
+    "MySQL",
+    "REST APIs",
+  ];
+
+  const otherSkills = [
+    "Java",
+    "TypeScript",
+    "Tailwind CSS",
+    "Git",
+    "GitHub",
+    "Data Structures & Algorithms",
+    "Object-Oriented Programming",
+    "Problem Solving",
   ];
 
   // For the infinite marquee
   const techLogos = [
-    "Java", "JavaScript", "React.js", "HTML", "CSS", "Node.js", 
-    "MySQL", "REST APIs", "Prompt Engineering"
+    "Java",
+    "JavaScript",
+    "React",
+    "HTML5",
+    "CSS3",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "MySQL",
+    "REST APIs",
+    "Git",
   ];
 
   return (
@@ -39,8 +54,8 @@ export default function Skills() {
             Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)]">Skills</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            A comprehensive toolkit that allows me to build scalable, high-performance 
-            web applications from the ground up.
+            Technologies and tools I use to build responsive web applications
+            and dependable backend services.
           </p>
         </motion.div>
 
@@ -56,23 +71,14 @@ export default function Skills() {
             className="glass-card rounded-[2rem] p-8 md:p-10"
           >
             <h3 className="text-2xl font-bold mb-8 text-[var(--primary)]">Frontend Development</h3>
-            <div className="space-y-6">
-              {frontEndSkills.map((skill, idx) => (
-                <div key={idx} className="space-y-2">
-                  <div className="flex justify-between items-center text-sm font-medium">
-                    <span>{skill.name}</span>
-                    <span className="text-gray-400">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.5, delay: 0.2 + (idx * 0.1), ease: "easeOut" }}
-                      className="h-full bg-gradient-to-r from-[var(--primary)] to-blue-400 rounded-full"
-                    />
-                  </div>
-                </div>
+            <div className="flex flex-wrap gap-3">
+              {frontEndSkills.map((skill) => (
+                <span
+                  key={skill}
+                  className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-200"
+                >
+                  {skill}
+                </span>
               ))}
             </div>
           </motion.div>
@@ -86,27 +92,40 @@ export default function Skills() {
             className="glass-card rounded-[2rem] p-8 md:p-10"
           >
             <h3 className="text-2xl font-bold mb-8 text-[var(--secondary)]">Backend Development</h3>
-            <div className="space-y-6">
-              {backEndSkills.map((skill, idx) => (
-                <div key={idx} className="space-y-2">
-                  <div className="flex justify-between items-center text-sm font-medium">
-                    <span>{skill.name}</span>
-                    <span className="text-gray-400">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.5, delay: 0.4 + (idx * 0.1), ease: "easeOut" }}
-                      className="h-full bg-gradient-to-r from-[var(--secondary)] to-purple-400 rounded-full"
-                    />
-                  </div>
-                </div>
+            <div className="flex flex-wrap gap-3">
+              {backEndSkills.map((skill) => (
+                <span
+                  key={skill}
+                  className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-200"
+                >
+                  {skill}
+                </span>
               ))}
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="glass-card rounded-[2rem] p-8 md:p-10"
+        >
+          <h3 className="text-2xl font-bold mb-6 text-[var(--primary)]">
+            Languages, Tools &amp; Core Skills
+          </h3>
+          <div className="flex flex-wrap gap-3">
+            {otherSkills.map((skill) => (
+              <span
+                key={skill}
+                className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-200"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </div>
 
       {/* Infinite Marquee */}

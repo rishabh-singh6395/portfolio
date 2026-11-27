@@ -19,7 +19,7 @@ export default function Header() {
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
+    { name: "Education", href: "#education" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -70,6 +70,8 @@ export default function Header() {
           {/* Mobile Menu Toggle */}
           <button
             className="md:hidden flex flex-col gap-1.5 p-2 z-50 relative"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <span

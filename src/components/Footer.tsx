@@ -17,7 +17,7 @@ export default function Footer() {
             PORT<span className="text-[var(--primary)]">FOLIO</span>
           </a>
           <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} Abhishek Sharma. All rights reserved.
+            &copy; {new Date().getFullYear()} Rishabh Singh. All rights reserved.
           </p>
         </div>
 

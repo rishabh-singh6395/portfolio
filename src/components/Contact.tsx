@@ -19,8 +19,9 @@ export default function Contact() {
             Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)]">Touch</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Whether you have a question, a project proposal, or just want to say hi, 
-            I'll try my best to get back to you!
+            I&apos;m actively seeking web development internships and entry-level
+            opportunities. Feel free to reach out about a role, collaboration,
+            or project.
           </p>
         </motion.div>
 
@@ -39,7 +40,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="text-gray-400 text-sm font-medium uppercase tracking-wider">Email</h4>
-                <a href="mailto:sharmaabhishek8710@gmail.com" className="text-lg font-medium hover:text-[var(--primary)] transition-colors break-all">sharmaabhishek8710@gmail.com</a>
+                <a href="mailto:rishabh.personal.use@gmail.com" className="text-lg font-medium hover:text-[var(--primary)] transition-colors break-all">rishabh.personal.use@gmail.com</a>
               </div>
             </div>
 
@@ -49,7 +50,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="text-gray-400 text-sm font-medium uppercase tracking-wider">Phone</h4>
-                <p className="text-xl font-medium">+91-7417059637</p>
+                <a href="tel:+916395078025" className="text-xl font-medium hover:text-[var(--secondary)] transition-colors">+91 63950 78025</a>
               </div>
             </div>
 
@@ -59,19 +60,22 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="text-gray-400 text-sm font-medium uppercase tracking-wider">Location</h4>
-                <p className="text-lg font-medium">Vrindavan, Uttar Pradesh, India</p>
+                <p className="text-lg font-medium">Mathura, India</p>
               </div>
             </div>
 
             <div className="pt-8 flex gap-4">
               {[
-                { icon: FaGithub, href: "https://github.com/abhishek-cmd-sharma" },
-                { icon: FaLinkedin, href: "https://www.linkedin.com/in/abhishek-sharma-aa2b47328" },
-                { icon: SiLeetcode, href: "https://leetcode.com/u/sharmaabhishek123/" },
+                { icon: FaGithub, href: "https://github.com/rishabh-singh6395", label: "GitHub" },
+                { icon: FaLinkedin, href: "https://www.linkedin.com/in/rishabh-singh-rajput-15b82b31b", label: "LinkedIn" },
+                { icon: SiLeetcode, href: "https://leetcode.com/u/rishbah_singh6395/", label: "LeetCode" },
               ].map((social, idx) => (
                 <a
                   key={idx}
                   href={social.href}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noreferrer"
                   className="w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-white/10 hover:scale-110 transition-all border border-white/5 group relative"
                 >
                   {/* Glow */}
@@ -90,14 +94,29 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="glass-card rounded-[2rem] p-8"
           >
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form
+              className="space-y-6"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const formData = new FormData(event.currentTarget);
+                const name = String(formData.get("name") ?? "");
+                const senderEmail = String(formData.get("email") ?? "");
+                const subject = String(formData.get("subject") ?? "");
+                const message = String(formData.get("message") ?? "");
+                const body = `From: ${name} (${senderEmail})\n\n${message}`;
+                window.location.href = `mailto:rishabh.personal.use@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+              }}
+            >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="relative group">
                   <input 
                     suppressHydrationWarning
                     type="text" 
                     id="name" 
+                    name="name"
                     placeholder="Your Name" 
+                    aria-label="Your name"
+                    required
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--primary)] transition-colors text-white placeholder-gray-500 peer"
                   />
                   <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--primary)] transition-all duration-300 peer-focus:w-full"></div>
@@ -107,7 +126,10 @@ export default function Contact() {
                     suppressHydrationWarning
                     type="email" 
                     id="email" 
+                    name="email"
                     placeholder="Your Email" 
+                    aria-label="Your email"
+                    required
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--secondary)] transition-colors text-white placeholder-gray-500 peer"
                   />
                   <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--secondary)] transition-all duration-300 peer-focus:w-full"></div>
@@ -119,7 +141,10 @@ export default function Contact() {
                   suppressHydrationWarning
                   type="text" 
                   id="subject" 
+                  name="subject"
                   placeholder="Subject" 
+                  aria-label="Subject"
+                  required
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--primary)] transition-colors text-white placeholder-gray-500 peer"
                 />
                 <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--primary)] transition-all duration-300 peer-focus:w-full"></div>
@@ -129,15 +154,18 @@ export default function Contact() {
                 <textarea 
                   suppressHydrationWarning
                   id="message" 
+                  name="message"
                   rows={5} 
                   placeholder="Your Message" 
+                  aria-label="Your message"
+                  required
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--secondary)] transition-colors text-white placeholder-gray-500 resize-none peer"
                 ></textarea>
                 <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--secondary)] transition-all duration-300 peer-focus:w-full rounded-b-xl"></div>
               </div>
 
               <button suppressHydrationWarning className="w-full py-4 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] font-bold tracking-wide hover:opacity-90 transition-opacity hover:scale-[1.02] transform duration-300 glow-border">
-                Send Message
+                Open Email App
               </button>
             </form>
           </motion.div>

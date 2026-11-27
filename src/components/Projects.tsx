@@ -1,33 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 const projects = [
   {
-    title: "EduMind AI",
-    category: "AI Platform",
-    description: "AI-Powered Adaptive Learning Platform that analyzes student understanding in real time and provides personalized explanations.",
-    tech: ["React", "Node.js", "REST APIs", "Prompt Engineering"],
-    link: "#",
-    github: "#"
+    title: "StockSmart",
+    category: "Hackathon · Hyperlocal Commerce",
+    description:
+      "A hyperlocal commerce platform concept connecting customers with nearby retailers to discover products, compare prices, and check local availability. I contributed to the product concept and customer and retailer workflows, including inventory management, digital Khata, and smart inventory suggestions.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
+    link: "https://stock-smart-eta.vercel.app",
   },
-  {
-    title: "EduQuest",
-    category: "Educational Gaming",
-    description: "Offline Educational Gaming Platform featuring puzzle games, interactive learning activities, and teacher analytics features.",
-    tech: ["Frontend", "Backend", "Analytics"],
-    link: "#",
-    github: "#"
-  },
-  {
-    title: "SmartStock",
-    category: "Inventory System",
-    description: "Inventory management system focused on tracking product expiry, shop-to-shop connectivity for product transfers, and a customer marketplace.",
-    tech: ["Web Technologies", "Inventory Management", "Marketplace"],
-    link: "#",
-    github: "https://github.com/abhishek-cmd-sharma/smartstock"
-  }
 ];
 
 export default function Projects() {
@@ -45,8 +29,8 @@ export default function Projects() {
             Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)]">Projects</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            A selection of my best work, demonstrating my focus on high performance, 
-            premium aesthetics, and exceptional user experience.
+            A hackathon project focused on making local retail discovery and
+            inventory management more useful for customers and retailers.
           </p>
         </motion.div>
 
@@ -59,7 +43,7 @@ export default function Projects() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               whileHover={{ y: -10 }}
-              className="glass-card rounded-[2rem] overflow-hidden group relative"
+              className="glass-card rounded-[2rem] overflow-hidden group relative md:col-span-2 md:max-w-3xl md:mx-auto"
             >
               {/* Project Image Placeholder */}
               <div className="relative h-64 w-full bg-gray-900 overflow-hidden">
@@ -89,7 +73,7 @@ export default function Projects() {
                 <h3 className="text-2xl font-bold mb-2 group-hover:text-[var(--primary)] transition-colors duration-300">
                   {project.title}
                 </h3>
-                <p className="text-gray-400 mb-6 line-clamp-2">
+                <p className="text-gray-400 mb-6 leading-relaxed">
                   {project.description}
                 </p>
 
@@ -102,12 +86,14 @@ export default function Projects() {
                 </div>
 
                 <div className="flex gap-4">
-                  <a href={project.link} className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
-                    <span>Live Demo</span>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors"
+                  >
+                    <span>View Live Project</span>
                     <FaExternalLinkAlt className="text-sm" />
-                  </a>
-                  <a href={project.github} className="w-12 h-12 flex items-center justify-center rounded-full glass hover:bg-white/10 transition-colors border border-white/20">
-                    <FaGithub className="text-xl" />
                   </a>
                 </div>
               </div>
@@ -119,8 +105,9 @@ export default function Projects() {
           <motion.a 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            href="https://github.com/abhishek-cmd-sharma" 
+            href="https://github.com/rishabh-singh6395"
             target="_blank"
+            rel="noreferrer"
             className="px-8 py-3 rounded-full glass font-semibold border border-white/10 hover:border-white/30 transition-all flex items-center gap-2"
           >
             View More on GitHub <FaExternalLinkAlt className="text-sm" />
